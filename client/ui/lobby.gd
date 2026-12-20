@@ -152,11 +152,11 @@ func _build_header() -> Control:
 	var brand := VBoxContainer.new()
 	brand.add_theme_constant_override("separation", 0)
 	var title := Label.new()
-	title.text = "OPENBR // OPERATOR LOBBY"
+	title.text = "CRIME STATE // OPERATOR LOBBY"
 	title.add_theme_font_size_override("font_size", 26)
 	title.add_theme_color_override("font_color", Color(0.92, 0.96, 1.0))
 	brand.add_child(title)
-	var sub := _small("SERVER-AUTHORITATIVE BATTLE ROYALE  ·  COSMETIC LOADOUT")
+	var sub := _small("A GAME BY MUJAHID  ·  SERVER-AUTHORITATIVE BATTLE ROYALE")
 	brand.add_child(sub)
 	header.add_child(brand)
 
