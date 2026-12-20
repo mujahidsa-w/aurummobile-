@@ -1,7 +1,7 @@
-# OpenBR
+# CRIME STATE
 
-نموذج **Battle Royale مفتوح المصدر** مبني على Godot 4.4، بخادم سلطوي (server-authoritative)
-وشبكة ENet، مع خدمة matchmaking بلغة Go. الرخصة MIT، والأصول المقترحة CC0.
+لعبة **CRIME STATE** هي لعبة Battle Royale أصلية مبنية على Godot 4.4، بخادم سلطوي (server-authoritative)
+وشبكة ENet، مع خدمة matchmaking بلغة Go. الأساس البرمجي موروث من مشروع OpenBR المرخّص MIT، والأصول المقترحة CC0.\n\n**Developer:** Mujahid  ·  **Identity:** CRIME STATE\n\nتبدأ اللعبة بشاشة افتتاحية تحمل شعار CRIME STATE واسم المطوّر، ثم تنتقل إلى لوبي اختيار الشخصية قبل النشر إلى المباراة.
 الخريطة الأصلية الحالية هي **Verdant Reach**: 120×120 متر و9 مناطق بيئية مختلفة.
 
 > هذا مشروع أصلي. لا تستخدم أصول Free Fire أو أسماءها أو خرائطها — النوع (Battle Royale)
