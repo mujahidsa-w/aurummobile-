@@ -79,8 +79,14 @@ func _box(node_name: String, pos: Vector3, size: Vector3, color: Color, rot := V
 	mesh_instance.mesh = box_mesh
 	mesh_instance.material_override = _mat(color, emission)
 	mesh_instance.visibility_range_begin = 0.0
-	mesh_instance.visibility_range_end = 80.0
-	mesh_instance.visibility_range_end_margin = 10.0
+	# The map-wide ground must never disappear when the player moves to an
+	# outer region; its centre can be more than 80 m from the camera.
+	if node_name == "Ground":
+		mesh_instance.visibility_range_end = 0.0
+		mesh_instance.visibility_range_end_margin = 0.0
+	else:
+		mesh_instance.visibility_range_end = 80.0
+		mesh_instance.visibility_range_end_margin = 10.0
 
 	if not collision:
 		mesh_instance.position = pos
