@@ -30,7 +30,9 @@ func _ready() -> void:
 	await get_tree().process_frame
 	var arm := $Head/SpringArm3D as SpringArm3D
 	var model_root: Node = model.get_child(0) if model.get_child_count() > 0 else null
-	print("CRIME_STATE_TP_CAMERA player=", global_position, " camera=", camera.global_position, " arm=", arm.global_position, " arm_len=", arm.spring_length, " model_visible=", model.visible, " rig_visible=", model_root.visible if model_root is Node3D else false)
+	var active_camera := get_viewport().get_camera_3d()
+	var first_mesh: Node = model_root.find_child("*", true, false) if model_root != null else null
+	print("CRIME_STATE_TP_CAMERA player=", global_position, " camera=", camera.global_position, " camera_forward=", -camera.global_transform.basis.z, " active_camera=", active_camera.get_path() if active_camera != null else "none", " active_pos=", active_camera.global_position if active_camera != null else Vector3.ZERO, " arm=", arm.global_position, " arm_len=", arm.spring_length, " model_visible=", model.visible, " rig_pos=", model_root.global_position if model_root is Node3D else Vector3.ZERO, " rig_visible=", model_root.visible if model_root is Node3D else false)
 	# The on-screen touch controls drive look/fire on phones; do not grab the
 	# mouse there (and never capture it while the connect screen is up).
 	if not touch_mode and not OS.has_feature("mobile"):

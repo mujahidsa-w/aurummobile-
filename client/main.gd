@@ -238,6 +238,8 @@ func _on_disconnected() -> void:
 	_seen.clear()
 
 	_spectating = false
+	if OS.is_debug_build():
+		print("CRIME_STATE_SPECTATE stop")
 	_spectate_target_id = 0
 	if _spectator_camera != null:
 		_spectator_camera.current = false
@@ -491,6 +493,8 @@ func _start_spectating() -> void:
 	if _spectating or local_player == null:
 		return
 	_spectating = true
+	if OS.is_debug_build():
+		print("CRIME_STATE_SPECTATE start target=", _spectate_target_id)
 	local_player.input_enabled = false
 	if touch.is_enabled():
 		touch.set_active(false)
