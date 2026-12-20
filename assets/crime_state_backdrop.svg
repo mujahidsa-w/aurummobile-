@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#080e18"/>
+      <stop offset=".55" stop-color="#101a28"/>
+      <stop offset="1" stop-color="#070b12"/>
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop offset="0" stop-color="#e65332" stop-opacity=".30"/>
+      <stop offset="1" stop-color="#e65332" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M48 0H0V48" fill="none" stroke="#8fa1b5" stroke-opacity=".08" stroke-width="1"/>
+    </pattern>
+    <linearGradient id="city" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#172638" stop-opacity=".8"/>
+      <stop offset="1" stop-color="#080e17" stop-opacity="1"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="720" fill="url(#bg)"/>
+  <rect width="1280" height="720" fill="url(#grid)"/>
+  <ellipse cx="930" cy="330" rx="480" ry="390" fill="url(#glow)"/>
+  <g fill="none" stroke="#8da1b8" stroke-opacity=".10" stroke-width="2">
+    <path d="M-80 520C100 420 170 630 360 520s250-80 390-170 280-100 610-10"/>
+    <path d="M-80 555C100 455 170 665 360 555s250-80 390-170 280-100 610-10"/>
+    <path d="M-80 590C100 490 170 700 360 590s250-80 390-170 280-100 610-10"/>
+    <path d="M-80 625C100 525 170 735 360 625s250-80 390-170 280-100 610-10"/>
+    <path d="M-80 660C100 560 170 770 360 660s250-80 390-170 280-100 610-10"/>
+  </g>
+  <path d="M820-40 1040-40 640 760H420Z" fill="#e65332" opacity=".08"/>
+  <path d="M1020-40 1110-40 710 760H620Z" fill="#e65332" opacity=".12"/>
+  <g fill="url(#city)" opacity=".95">
+    <path d="M0 590h70v-80h45v80h32V535h50v55h42V470h55v120h38v-65h52v65h40v-105h60v105h40v-75h60v75h45v-135h54v135h42v-85h42v85h48v-110h62v110h42v-60h42v60h52v-95h58v95h42v-130h48v130h62v130H0Z"/>
+  </g>
+  <g stroke="#ed5938" stroke-opacity=".28" stroke-width="2" fill="none">
+    <circle cx="1010" cy="270" r="145"/>
+    <circle cx="1010" cy="270" r="190" stroke-dasharray="4 14"/>
+    <path d="M1010 40v460M780 270h460"/>
+  </g>
+  <path d="M0 684H1280" stroke="#ed5938" stroke-opacity=".55" stroke-width="2"/>
+  <path d="M0 692H1280" stroke="#91a0b2" stroke-opacity=".14"/>
+</svg>
