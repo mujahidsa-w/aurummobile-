@@ -106,6 +106,10 @@ func _ready() -> void:
 		lobby.close_screen()
 		connect_screen.close_screen()
 		_start_connect(_arg("--host", "127.0.0.1"), int(_arg("--port", "7777")), _arg("--token", "dev"))
+	elif _has_arg("--preview-lobby"):
+		start_screen.close_screen()
+		connect_screen.close_screen()
+		lobby.open_screen()
 	else:
 		lobby.close_screen()
 		connect_screen.close_screen()
@@ -234,6 +238,8 @@ func _on_disconnected() -> void:
 	_seen.clear()
 
 	_spectating = false
+	if OS.is_debug_build():
+		print("CRIME_STATE_SPECTATE stop")
 	_spectate_target_id = 0
 	if _spectator_camera != null:
 		_spectator_camera.current = false
@@ -487,6 +493,8 @@ func _start_spectating() -> void:
 	if _spectating or local_player == null:
 		return
 	_spectating = true
+	if OS.is_debug_build():
+		print("CRIME_STATE_SPECTATE start target=", _spectate_target_id)
 	local_player.input_enabled = false
 	if touch.is_enabled():
 		touch.set_active(false)
@@ -803,7 +811,7 @@ func _on_touch_emote() -> void:
 	Net.request_emote(_emote_cursor)
 
 func _ping_at_aim() -> void:
-	var cam: Camera3D = local_player.get_node_or_null("Head/Camera3D")
+	var cam: Camera3D = local_player.get_node_or_null("Head/SpringArm3D/Camera3D")
 	if cam == null:
 		return
 	var from := cam.global_position

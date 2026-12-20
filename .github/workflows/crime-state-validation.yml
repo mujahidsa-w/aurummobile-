@@ -68,6 +68,59 @@ jobs:
             test -s artifacts/crime-state-opening-screen.png
           '
 
+      - name: Capture the operator lobby and rigged character
+        run: |
+          xvfb-run -a bash -euo pipefail -c '
+            godot --path . --rendering-method gl_compatibility -- --preview-lobby > /tmp/crime-state-lobby.log 2>&1 &
+            game_pid=$!
+            trap "kill $game_pid 2>/dev/null || true" EXIT
+            window_id=""
+            for attempt in $(seq 1 30); do
+              window_id=$(xdotool search --onlyvisible --name "CRIME STATE" 2>/dev/null | head -n1 || true)
+              if [ -n "$window_id" ]; then break; fi
+              sleep 0.5
+            done
+            if [ -z "$window_id" ]; then cat /tmp/crime-state-lobby.log; exit 1; fi
+            xdotool windowfocus "$window_id" || true
+            sleep 5
+            scrot -u -o artifacts/crime-state-operator-lobby.png
+            file artifacts/crime-state-operator-lobby.png
+            test -s artifacts/crime-state-operator-lobby.png
+          '
+
+      - name: Run a local server and capture third-person live gameplay
+        run: |
+          mkdir -p artifacts
+          godot --headless --path . res://server/main.tscn -- --port=7777 --dev-auth --bots=3 --min-players=2 --countdown=2 --end-delay=35 --run-seconds=40 > /tmp/crime-state-server.log 2>&1 &
+          server_pid=$!
+          for attempt in $(seq 1 20); do
+            if grep -qi "listening.*7777" /tmp/crime-state-server.log; then break; fi
+            sleep 0.5
+          done
+          xvfb-run -a bash -euo pipefail -c '
+            godot --path . --rendering-method gl_compatibility -- --host=127.0.0.1 --port=7777 --token=dev --touch --test-ready --run-seconds=35 > /tmp/crime-state-client.log 2>&1 &
+            client_pid=$!
+            trap "kill $client_pid 2>/dev/null || true" EXIT
+            window_id=""
+            for attempt in $(seq 1 30); do
+              window_id=$(xdotool search --onlyvisible --name "CRIME STATE" 2>/dev/null | head -n1 || true)
+              if [ -n "$window_id" ]; then break; fi
+              sleep 0.5
+            done
+            if [ -z "$window_id" ]; then cat /tmp/crime-state-client.log; exit 1; fi
+            xdotool windowfocus "$window_id" || true
+            sleep 10
+            grep -q "Match: LIVE" /tmp/crime-state-client.log
+            grep -E "Match: .*LIVE|Connected to server|CRIME_STATE_TP_CAMERA|CRIME_STATE_TP_MESH|CRIME_STATE_TP_VISIBLE_MESHES" /tmp/crime-state-client.log || true
+            scrot -u -o artifacts/crime-state-live-match.png
+            file artifacts/crime-state-live-match.png
+            test -s artifacts/crime-state-live-match.png
+          '
+          kill "$server_pid" 2>/dev/null || true
+          wait "$server_pid" 2>/dev/null || true
+          grep -q "match 1 LIVE" /tmp/crime-state-server.log
+          grep -E "spawned|match .* LIVE|winner:" /tmp/crime-state-server.log || true
+
       - name: Capture the actual Verdant Reach map preview
         run: |
           xvfb-run -a bash -euo pipefail -c '
