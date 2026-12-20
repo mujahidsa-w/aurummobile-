@@ -8,6 +8,15 @@ extends Node3D
 ## visuals always match.
 
 const MapData := preload("res://shared/map_data.gd")
+const HOUSE_A: PackedScene = preload("res://assets/world/kenney/modular/house_a.glb")
+const HOUSE_B: PackedScene = preload("res://assets/world/kenney/modular/house_b.glb")
+const HOUSE_C: PackedScene = preload("res://assets/world/kenney/modular/house_c.glb")
+const TOWER_A: PackedScene = preload("res://assets/world/kenney/modular/tower_a.glb")
+const TOWER_B: PackedScene = preload("res://assets/world/kenney/modular/tower_b.glb")
+const TREE_LARGE: PackedScene = preload("res://assets/world/kenney/suburban/tree_large.glb")
+const TREE_SMALL: PackedScene = preload("res://assets/world/kenney/suburban/tree_small.glb")
+const FENCE: PackedScene = preload("res://assets/world/kenney/suburban/fence.glb")
+const PLANTER: PackedScene = preload("res://assets/world/kenney/suburban/planter.glb")
 const MultiMeshHelper := preload("res://maps/multimesh_helper.gd")
 
 const WOOD := Color(0.30, 0.20, 0.12)
@@ -39,6 +48,7 @@ func _ready() -> void:
 	_build_hollow_grove()
 	_build_sunken_gardens()
 	_build_scatter()
+	_build_outer_village()
 	print("map: %s built (%d spawn markers)" % [MapData.NAME, $SpawnPoints.get_child_count()])
 	_add_occluders()
 
@@ -69,8 +79,14 @@ func _box(node_name: String, pos: Vector3, size: Vector3, color: Color, rot := V
 	mesh_instance.mesh = box_mesh
 	mesh_instance.material_override = _mat(color, emission)
 	mesh_instance.visibility_range_begin = 0.0
-	mesh_instance.visibility_range_end = 80.0
-	mesh_instance.visibility_range_end_margin = 10.0
+	# The map-wide ground must never disappear when the player moves to an
+	# outer region; its centre can be more than 80 m from the camera.
+	if node_name == "Ground":
+		mesh_instance.visibility_range_end = 0.0
+		mesh_instance.visibility_range_end_margin = 0.0
+	else:
+		mesh_instance.visibility_range_end = 80.0
+		mesh_instance.visibility_range_end_margin = 10.0
 
 	if not collision:
 		mesh_instance.position = pos
@@ -478,3 +494,50 @@ func _add_occluders() -> void:
 		occ.occluder = box
 		occ.position = o["pos"]
 		add_child(occ)
+
+
+# ---------------------------------------------------------------- CC0 outer settlement
+
+func _build_outer_village() -> void:
+	# Original Kenney CC0 buildings add readable silhouettes beyond the central
+	# industrial compounds. Keep the imported set small for mobile draw-call and
+	# memory budgets; every building receives static mesh collision.
+	_place_kenney_asset(HOUSE_A, "Northwest_House", Vector3(-72, 0, 72), 18.0, 2.0, true)
+	_place_kenney_asset(HOUSE_B, "Northeast_House", Vector3(72, 0, 72), -12.0, 2.0, true)
+	_place_kenney_asset(HOUSE_C, "Southwest_House", Vector3(-72, 0, -72), 8.0, 2.0, true)
+	_place_kenney_asset(TOWER_A, "Southeast_Tower", Vector3(72, 0, -72), -18.0, 2.0, true)
+	_place_kenney_asset(TOWER_B, "West_Ridge_Tower", Vector3(-72, 0, 0), 90.0, 2.0, true)
+
+	for pos in [
+		Vector3(-84, 0, 68), Vector3(-62, 0, 84),
+		Vector3(84, 0, 68), Vector3(62, 0, 84),
+		Vector3(-84, 0, -68), Vector3(-62, 0, -84),
+		Vector3(84, 0, -68), Vector3(62, 0, -84),
+	]:
+		var tree_scene: PackedScene = TREE_LARGE if int(abs(pos.x + pos.z)) % 2 == 0 else TREE_SMALL
+		_place_kenney_asset(tree_scene, "Outpost_Tree", pos, 0.0, 1.0, false)
+
+	_place_kenney_asset(FENCE, "Northwest_Fence_A", Vector3(-72, 0, 83), 0.0, 1.0, false)
+	_place_kenney_asset(FENCE, "Northeast_Fence_A", Vector3(72, 0, 83), 0.0, 1.0, false)
+	_place_kenney_asset(PLANTER, "Northwest_Planter", Vector3(-65, 0, 65), 0.0, 1.0, false)
+	_place_kenney_asset(PLANTER, "Northeast_Planter", Vector3(65, 0, 65), 0.0, 1.0, false)
+	_label("NORTH OUTPOST", Vector2(0, 82), Color(0.88, 0.94, 1.0), 6.0, 32)
+
+func _place_kenney_asset(scene: PackedScene, node_name: String, pos: Vector3, yaw_degrees: float, scale_factor: float, add_collision: bool) -> void:
+	var instance := scene.instantiate() as Node3D
+	if instance == null:
+		push_warning("Could not instantiate CC0 asset: " + node_name)
+		return
+	instance.name = node_name
+	instance.position = pos
+	instance.rotation_degrees.y = yaw_degrees
+	instance.scale = Vector3.ONE * scale_factor
+	_props.add_child(instance)
+	if add_collision:
+		_add_asset_mesh_collisions(instance)
+
+func _add_asset_mesh_collisions(node: Node) -> void:
+	for child in node.get_children():
+		if child is MeshInstance3D and child.mesh != null:
+			child.create_trimesh_collision()
+		_add_asset_mesh_collisions(child)
