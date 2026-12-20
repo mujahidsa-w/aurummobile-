@@ -33,6 +33,7 @@ var _combat_test_started := false
 var _loot_test_started := false
 var _ready_test_started := false
 var _appearance: Dictionary = {}
+var _world_loaded := false
 var _emote_cursor := 0
 
 var _match_state: Dictionary = {}
@@ -45,13 +46,13 @@ var _replay: Replay
 @onready var hud = $HUD
 @onready var touch = $Touch
 @onready var connect_screen = $ConnectScreen
+@onready var start_screen = $StartScreen
 @onready var lobby = $Lobby
 @onready var storm_visual = $Storm
 @onready var loot_field = $LootField
 @onready var match_panel = $MatchPanel
 
 func _ready() -> void:
-	$World.add_child(ARENA.instantiate())
 
 	Net.player_spawned.connect(_on_player_spawned)
 	Net.snapshot_received.connect(_on_snapshot)
@@ -69,6 +70,7 @@ func _ready() -> void:
 	Net.emote_received.connect(_on_emote_received)
 	Net.ping_received.connect(_on_ping_received)
 
+	start_screen.deploy_pressed.connect(_on_start_deploy)
 	connect_screen.connect_requested.connect(_on_connect_requested)
 	connect_screen.back_requested.connect(_on_connect_back)
 	lobby.play_requested.connect(_on_lobby_play)
@@ -100,11 +102,14 @@ func _ready() -> void:
 	_appearance = Characters.load_profile()
 
 	if _has_connect_args():
+		start_screen.close_screen()
 		lobby.close_screen()
 		connect_screen.close_screen()
 		_start_connect(_arg("--host", "127.0.0.1"), int(_arg("--port", "7777")), _arg("--token", "dev"))
 	else:
-		lobby.open_screen()
+		lobby.close_screen()
+		connect_screen.close_screen()
+		start_screen.open_screen()
 
 func _process(_delta: float) -> void:
 	if _run_seconds > 0.0:
@@ -172,6 +177,16 @@ func _on_connect_back() -> void:
 	connect_screen.close_screen()
 	lobby.open_screen()
 
+func _on_start_deploy() -> void:
+	start_screen.close_screen()
+	lobby.open_screen()
+
+func _ensure_world() -> void:
+	if _world_loaded:
+		return
+	$World.add_child(ARENA.instantiate())
+	_world_loaded = true
+
 func _on_lobby_play() -> void:
 	_appearance = lobby.get_appearance()
 	Characters.save_profile(_appearance)
@@ -181,6 +196,7 @@ func _on_lobby_play() -> void:
 func _start_connect(host: String, port: int, token: String) -> void:
 	if _connecting:
 		return
+	_ensure_world()
 	_connecting = true
 	if _appearance.is_empty():
 		_appearance = Characters.load_profile()
