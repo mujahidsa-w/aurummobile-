@@ -94,15 +94,15 @@ const REGIONS := [
 
 ## Marker positions kept in sync with the SpawnPoints node in the map scene.
 const SPAWN_POINTS := [
-	Vector3(0.0, 0.5, 18.0),    # Meridian Relay
-	Vector3(34.0, 0.5, 34.0),   # Aurora Yards
-	Vector3(-32.0, 0.5, 32.0),  # Cinder Terrace
-	Vector3(32.0, 0.5, -32.0),  # Tideglass Shore
-	Vector3(-32.0, 0.5, -29.0), # Dune Chapel
-	Vector3(0.0, 0.5, 45.0),    # Frostline Depot
-	Vector3(45.0, 0.5, 0.0),    # Saltwind Docks
-	Vector3(-45.0, 0.5, 0.0),   # Hollow Grove
-	Vector3(0.0, 0.5, -45.0),   # Sunken Gardens
+	Vector3(0.0, 0.5, 18.0),    # Meridian Relay — open plaza
+	Vector3(55.0, 0.5, 55.0),   # Aurora Yards — dry outer yard
+	Vector3(-55.0, 0.5, 52.0),  # Cinder Terrace — north-west outskirts
+	Vector3(58.0, 0.5, -52.0),  # Tideglass Shore — dry coastal ground
+	Vector3(-55.0, 0.5, -55.0), # Dune Chapel — south-west outskirts
+	Vector3(0.0, 0.5, 68.0),    # Frostline Depot — outside the depot
+	Vector3(68.0, 0.5, 18.0),   # Saltwind Docks — dry eastern yard
+	Vector3(-65.0, 0.5, 0.0),   # Hollow Grove — western clearing
+	Vector3(20.0, 0.5, -68.0),  # Sunken Gardens — dry southern edge
 ]
 
 static func region_by_id(id: String) -> Dictionary:

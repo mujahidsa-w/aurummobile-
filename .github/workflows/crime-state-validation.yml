@@ -110,6 +110,7 @@ jobs:
             if [ -z "$window_id" ]; then cat /tmp/crime-state-client.log; exit 1; fi
             xdotool windowfocus "$window_id" || true
             sleep 10
+            grep -q "Match: LIVE" /tmp/crime-state-client.log
             grep -E "Match: .*LIVE|Connected to server" /tmp/crime-state-client.log || true
             scrot -u -o artifacts/crime-state-live-match.png
             file artifacts/crime-state-live-match.png
@@ -117,7 +118,8 @@ jobs:
           '
           kill "$server_pid" 2>/dev/null || true
           wait "$server_pid" 2>/dev/null || true
-          grep -E "match .* LIVE|winner:" /tmp/crime-state-server.log || true
+          grep -q "match 1 LIVE" /tmp/crime-state-server.log
+          grep -E "spawned|match .* LIVE|winner:" /tmp/crime-state-server.log || true
 
       - name: Capture the actual Verdant Reach map preview
         run: |

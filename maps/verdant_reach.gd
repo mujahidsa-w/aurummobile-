@@ -361,7 +361,7 @@ func _build_cinder_terrace() -> void:
 func _build_tideglass_shore() -> void:
 	var water := Color(0.10, 0.38, 0.46, 0.52)
 	_box("Tideglass_Water", Vector3(32, 0.045, -32), Vector3(30, 0.02, 30), water, Vector3.ZERO, false, null, Color(0.02, 0.08, 0.12))
-	_box("Tideglass_SpawnPad", Vector3(32, 0.2, -32), Vector3(5.0, 0.3, 5.0), Color(0.32, 0.27, 0.19))
+	_box("Tideglass_DrySpawnPad", Vector3(58, 0.2, -52), Vector3(5.0, 0.3, 5.0), Color(0.32, 0.27, 0.19))
 	_box("Tideglass_BoardwalkS", Vector3(32, 0.25, -27), Vector3(22, 0.3, 3.0), WOOD)
 	_box("Tideglass_BoardwalkN", Vector3(32, 0.25, -37), Vector3(18, 0.3, 3.0), WOOD)
 	_box("Tideglass_BoardwalkC", Vector3(28, 0.25, -32), Vector3(3.0, 0.3, 12.0), WOOD)
