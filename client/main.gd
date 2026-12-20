@@ -807,7 +807,7 @@ func _on_touch_emote() -> void:
 	Net.request_emote(_emote_cursor)
 
 func _ping_at_aim() -> void:
-	var cam: Camera3D = local_player.get_node_or_null("Head/Camera3D")
+	var cam: Camera3D = local_player.get_node_or_null("Head/SpringArm3D/Camera3D")
 	if cam == null:
 		return
 	var from := cam.global_position
