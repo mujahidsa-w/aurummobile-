@@ -24,6 +24,12 @@
 | `world/kenney/modular/Textures/colormap.png` | Kenney Modular Buildings | CC0 | [FPS Buildings Environment Kit](https://github.com/petroulacl/fps-buildings-env-kit) |
 | `world/kenney/suburban/Textures/colormap.png` | Kenney City Kit Suburban | CC0 | [FPS Buildings Environment Kit](https://github.com/petroulacl/fps-buildings-env-kit) |
 
+## Operators — Quaternius Toon Shooter Game Kit
+
+| الملف | المصدر | الرخصة | مرجع المصدر |
+|---|---|---|---|
+| `characters/quaternius/soldier_ct.glb`, `soldier_t.glb` | Quaternius Toon Shooter Game Kit (processed/exported for Tiny Strike) | CC0 1.0 | [Quaternius pack](https://quaternius.com/packs/toonshootergamekit.html) · [Tiny Strike asset notes](https://github.com/guyz/tinystrike/blob/main/ASSETS.md) |
+
 ## Approved source catalogue
 - Kenney — https://kenney.nl/assets (CC0)
 - Quaternius — https://quaternius.com (CC0)

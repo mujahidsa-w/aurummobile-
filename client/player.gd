@@ -17,15 +17,16 @@ var loot_field = null
 var _fire_cd := 0.0
 
 @onready var head: Node3D = $Head
-@onready var camera: Camera3D = $Head/Camera3D
+@onready var camera: Camera3D = $Head/SpringArm3D/Camera3D
 @onready var model: Node3D = $Model
 
 func _ready() -> void:
 	camera.current = true
-	# The local camera sits inside the head, so hide the head/headgear while
-	# keeping the torso, arms and legs visible in first person.
+	# Third-person over-the-shoulder camera for the mobile Battle Royale view.
 	if model.has_method("set_first_person"):
-		model.set_first_person(true)
+		model.set_first_person(false)
+	if model.has_method("set_weapon_visual"):
+		model.set_weapon_visual(weapon_index)
 	# The on-screen touch controls drive look/fire on phones; do not grab the
 	# mouse there (and never capture it while the connect screen is up).
 	if not touch_mode and not OS.has_feature("mobile"):
@@ -94,6 +95,8 @@ func request_weapon(index: int) -> void:
 	if not input_enabled or not is_alive:
 		return
 	weapon_index = clampi(index, 0, Weapons.count() - 1)
+	if model.has_method("set_weapon_visual"):
+		model.set_weapon_visual(weapon_index)
 	Net.request_weapon(weapon_index)
 
 func cycle_weapon() -> void:
@@ -127,6 +130,8 @@ func _physics_process(delta: float) -> void:
 func apply_appearance(appearance: Dictionary) -> void:
 	if model != null and model.has_method("apply_appearance"):
 		model.apply_appearance(appearance)
+		if model.has_method("set_weapon_visual"):
+			model.set_weapon_visual(weapon_index)
 
 func set_alive(value: bool) -> void:
 	is_alive = value

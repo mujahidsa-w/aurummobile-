@@ -106,6 +106,10 @@ func _ready() -> void:
 		lobby.close_screen()
 		connect_screen.close_screen()
 		_start_connect(_arg("--host", "127.0.0.1"), int(_arg("--port", "7777")), _arg("--token", "dev"))
+	elif _has_arg("--preview-lobby"):
+		start_screen.close_screen()
+		connect_screen.close_screen()
+		lobby.open_screen()
 	else:
 		lobby.close_screen()
 		connect_screen.close_screen()

@@ -68,6 +68,26 @@ jobs:
             test -s artifacts/crime-state-opening-screen.png
           '
 
+      - name: Capture the operator lobby and rigged character
+        run: |
+          xvfb-run -a bash -euo pipefail -c '
+            godot --path . --rendering-method gl_compatibility -- --preview-lobby > /tmp/crime-state-lobby.log 2>&1 &
+            game_pid=$!
+            trap "kill $game_pid 2>/dev/null || true" EXIT
+            window_id=""
+            for attempt in $(seq 1 30); do
+              window_id=$(xdotool search --onlyvisible --name "CRIME STATE" 2>/dev/null | head -n1 || true)
+              if [ -n "$window_id" ]; then break; fi
+              sleep 0.5
+            done
+            if [ -z "$window_id" ]; then cat /tmp/crime-state-lobby.log; exit 1; fi
+            xdotool windowfocus "$window_id" || true
+            sleep 5
+            scrot -u -o artifacts/crime-state-operator-lobby.png
+            file artifacts/crime-state-operator-lobby.png
+            test -s artifacts/crime-state-operator-lobby.png
+          '
+
       - name: Capture the actual Verdant Reach map preview
         run: |
           xvfb-run -a bash -euo pipefail -c '
