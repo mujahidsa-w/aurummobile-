@@ -496,11 +496,11 @@ func _build_outer_village() -> void:
 	# Original Kenney CC0 buildings add readable silhouettes beyond the central
 	# industrial compounds. Keep the imported set small for mobile draw-call and
 	# memory budgets; every building receives static mesh collision.
-	_place_kenney_asset(HOUSE_A, "Northwest_House", Vector3(-72, 0, 72), 18.0, 1.0, true)
-	_place_kenney_asset(HOUSE_B, "Northeast_House", Vector3(72, 0, 72), -12.0, 1.0, true)
-	_place_kenney_asset(HOUSE_C, "Southwest_House", Vector3(-72, 0, -72), 8.0, 1.0, true)
-	_place_kenney_asset(TOWER_A, "Southeast_Tower", Vector3(72, 0, -72), -18.0, 1.0, true)
-	_place_kenney_asset(TOWER_B, "West_Ridge_Tower", Vector3(-72, 0, 0), 90.0, 1.0, true)
+	_place_kenney_asset(HOUSE_A, "Northwest_House", Vector3(-72, 0, 72), 18.0, 2.0, true)
+	_place_kenney_asset(HOUSE_B, "Northeast_House", Vector3(72, 0, 72), -12.0, 2.0, true)
+	_place_kenney_asset(HOUSE_C, "Southwest_House", Vector3(-72, 0, -72), 8.0, 2.0, true)
+	_place_kenney_asset(TOWER_A, "Southeast_Tower", Vector3(72, 0, -72), -18.0, 2.0, true)
+	_place_kenney_asset(TOWER_B, "West_Ridge_Tower", Vector3(-72, 0, 0), 90.0, 2.0, true)
 
 	for pos in [
 		Vector3(-84, 0, 68), Vector3(-62, 0, 84),
