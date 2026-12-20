@@ -5,6 +5,7 @@ on:
     paths:
       - "project.godot"
       - "client/**"
+      - "maps/**"
       - "shared/**"
       - "assets/**"
       - "export_presets.cfg.example"
@@ -40,6 +41,9 @@ jobs:
 
       - name: Run startup scene smoke test
         run: godot --headless --path . --quit-after 8
+
+      - name: Run Verdant Reach map and CC0 landmark smoke test
+        run: godot --headless --path . res://maps/verdant_reach.tscn --quit-after 8
 
       - name: Capture the actual CRIME STATE opening screen
         run: |
