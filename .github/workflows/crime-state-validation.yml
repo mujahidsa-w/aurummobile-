@@ -68,8 +68,28 @@ jobs:
             test -s artifacts/crime-state-opening-screen.png
           '
 
-      - name: Upload opening screen screenshot
+      - name: Capture the actual Verdant Reach map preview
+        run: |
+          xvfb-run -a bash -euo pipefail -c '
+            godot --path . --rendering-method gl_compatibility res://maps/preview.tscn > /tmp/crime-state-map.log 2>&1 &
+            game_pid=$!
+            trap "kill $game_pid 2>/dev/null || true" EXIT
+            window_id=""
+            for attempt in $(seq 1 40); do
+              window_id=$(xdotool search --onlyvisible --name "CRIME STATE" 2>/dev/null | head -n1 || true)
+              if [ -n "$window_id" ]; then break; fi
+              sleep 0.5
+            done
+            if [ -z "$window_id" ]; then cat /tmp/crime-state-map.log; exit 1; fi
+            xdotool windowfocus "$window_id" || true
+            sleep 2
+            scrot -u -o artifacts/crime-state-map-preview.png
+            file artifacts/crime-state-map-preview.png
+            test -s artifacts/crime-state-map-preview.png
+          '
+
+      - name: Upload opening and map screenshots
         uses: actions/upload-artifact@v4
         with:
-          name: crime-state-opening-screen
-          path: artifacts/crime-state-opening-screen.png
+          name: crime-state-visual-previews
+          path: artifacts/*.png
