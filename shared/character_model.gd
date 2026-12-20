@@ -96,7 +96,7 @@ func _apply_palette(value: Dictionary) -> void:
 func _update_weapon_visibility() -> void:
 	for weapon_node in _weapon_nodes.values():
 		weapon_node.visible = false
-	var selected := ["AK", "SMG", "Sniper"][_weapon_index]
+	var selected: String = ["AK", "SMG", "Sniper"][_weapon_index]
 	if _weapon_nodes.has(selected):
 		_weapon_nodes[selected].visible = true
 
