@@ -111,7 +111,7 @@ jobs:
             xdotool windowfocus "$window_id" || true
             sleep 10
             grep -q "Match: LIVE" /tmp/crime-state-client.log
-            grep -E "Match: .*LIVE|Connected to server" /tmp/crime-state-client.log || true
+            grep -E "Match: .*LIVE|Connected to server|CRIME_STATE_TP_CAMERA" /tmp/crime-state-client.log || true
             scrot -u -o artifacts/crime-state-live-match.png
             file artifacts/crime-state-live-match.png
             test -s artifacts/crime-state-live-match.png

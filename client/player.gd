@@ -27,6 +27,10 @@ func _ready() -> void:
 		model.set_first_person(false)
 	if model.has_method("set_weapon_visual"):
 		model.set_weapon_visual(weapon_index)
+	await get_tree().process_frame
+	var arm := $Head/SpringArm3D as SpringArm3D
+	var model_root: Node = model.get_child(0) if model.get_child_count() > 0 else null
+	print("CRIME_STATE_TP_CAMERA player=", global_position, " camera=", camera.global_position, " arm=", arm.global_position, " arm_len=", arm.spring_length, " model_visible=", model.visible, " rig_visible=", model_root.visible if model_root is Node3D else false)
 	# The on-screen touch controls drive look/fire on phones; do not grab the
 	# mouse there (and never capture it while the connect screen is up).
 	if not touch_mode and not OS.has_feature("mobile"):
