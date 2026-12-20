@@ -82,9 +82,10 @@ jobs:
             done
             if [ -z "$window_id" ]; then cat /tmp/crime-state-map.log; exit 1; fi
             xdotool windowfocus "$window_id" || true
-            sleep 2
+            sleep 8
             scrot -u -o artifacts/crime-state-map-preview.png
             file artifacts/crime-state-map-preview.png
+            tail -n 30 /tmp/crime-state-map.log
             test -s artifacts/crime-state-map-preview.png
           '
 

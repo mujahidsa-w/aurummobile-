@@ -12,14 +12,17 @@
 
 | الملف | المصدر الأصلي | الرخصة | مرجع المصدر |
 |---|---|---|---|
-| `world/kenney/house_a.glb` | Kenney Modular Buildings | CC0 | [FPS Buildings Environment Kit](https://github.com/petroulacl/fps-buildings-env-kit) |
-| `world/kenney/house_b.glb` | Kenney Modular Buildings | CC0 | [FPS Buildings Environment Kit](https://github.com/petroulacl/fps-buildings-env-kit) |
-| `world/kenney/house_c.glb` | Kenney Modular Buildings | CC0 | [FPS Buildings Environment Kit](https://github.com/petroulacl/fps-buildings-env-kit) |
-| `world/kenney/tower_a.glb` | Kenney Modular Buildings | CC0 | [FPS Buildings Environment Kit](https://github.com/petroulacl/fps-buildings-env-kit) |
-| `world/kenney/tower_b.glb` | Kenney Modular Buildings | CC0 | [FPS Buildings Environment Kit](https://github.com/petroulacl/fps-buildings-env-kit) |
-| `world/kenney/tower_c.glb` | Kenney Modular Buildings | CC0 | [FPS Buildings Environment Kit](https://github.com/petroulacl/fps-buildings-env-kit) |
-| `world/kenney/tree_large.glb`, `tree_small.glb` | Kenney City Kit Suburban | CC0 | [FPS Buildings Environment Kit](https://github.com/petroulacl/fps-buildings-env-kit) |
-| `world/kenney/fence.glb`, `planter.glb` | Kenney City Kit Suburban | CC0 | [FPS Buildings Environment Kit](https://github.com/petroulacl/fps-buildings-env-kit) |
+| `world/kenney/modular/house_a.glb` | Kenney Modular Buildings | CC0 | [FPS Buildings Environment Kit](https://github.com/petroulacl/fps-buildings-env-kit) |
+| `world/kenney/modular/house_b.glb` | Kenney Modular Buildings | CC0 | [FPS Buildings Environment Kit](https://github.com/petroulacl/fps-buildings-env-kit) |
+| `world/kenney/modular/house_c.glb` | Kenney Modular Buildings | CC0 | [FPS Buildings Environment Kit](https://github.com/petroulacl/fps-buildings-env-kit) |
+| `world/kenney/modular/tower_a.glb` | Kenney Modular Buildings | CC0 | [FPS Buildings Environment Kit](https://github.com/petroulacl/fps-buildings-env-kit) |
+| `world/kenney/modular/tower_b.glb` | Kenney Modular Buildings | CC0 | [FPS Buildings Environment Kit](https://github.com/petroulacl/fps-buildings-env-kit) |
+| `world/kenney/modular/tower_c.glb` | Kenney Modular Buildings | CC0 | [FPS Buildings Environment Kit](https://github.com/petroulacl/fps-buildings-env-kit) |
+| `world/kenney/suburban/tree_large.glb`, `tree_small.glb` | Kenney City Kit Suburban | CC0 | [FPS Buildings Environment Kit](https://github.com/petroulacl/fps-buildings-env-kit) |
+| `world/kenney/suburban/fence.glb`, `planter.glb` | Kenney City Kit Suburban | CC0 | [FPS Buildings Environment Kit](https://github.com/petroulacl/fps-buildings-env-kit) |
+
+| `world/kenney/modular/Textures/colormap.png` | Kenney Modular Buildings | CC0 | [FPS Buildings Environment Kit](https://github.com/petroulacl/fps-buildings-env-kit) |
+| `world/kenney/suburban/Textures/colormap.png` | Kenney City Kit Suburban | CC0 | [FPS Buildings Environment Kit](https://github.com/petroulacl/fps-buildings-env-kit) |
 
 ## Approved source catalogue
 - Kenney — https://kenney.nl/assets (CC0)
